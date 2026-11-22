@@ -33,7 +33,7 @@ class FieldCentric : LinearOpMode() {
         pinpoint.recalibrateIMU()
         pinpoint.resetPosAndIMU()
 
-        telemetry.addLine("Pinpoint Initialized. Point forward and press Start. Options resets heading.")
+        telemetry.addLine("Mebbe its working idk")
         telemetry.update()
 
         waitForStart()
@@ -43,7 +43,7 @@ class FieldCentric : LinearOpMode() {
 
             pinpoint.update()
 
-            if (gamepad1.options) {
+            if (gamepad1.circle) {
                 pinpoint.resetPosAndIMU()
             }
 
@@ -78,7 +78,7 @@ class FieldCentric : LinearOpMode() {
             intake.power = gamepad1.right_trigger.toDouble() - outtakePower
 
             if (gamepad1.right_bumper) {
-                flywheel.targetRpm = 3500.0
+                flywheel.targetRpm = 4500.0
             } else {
                 flywheel.targetRpm = 0.0
             }
@@ -104,12 +104,7 @@ class FieldCentric : LinearOpMode() {
             gate.write()
             radius.write()
 
-            telemetry.addData("Robot direction", Math.toDegrees(heading))
-            telemetry.addData("Pinpoint Status", pinpoint.deviceStatus)
-            telemetry.addData("Intake power", intake.power)
             telemetry.addData("Flywheel Target RPM", "%.0f".format(flywheel.targetRpm))
-            telemetry.addData("Flywheel Measured RPM", "%.0f".format(flywheel.currentRpm))
-            telemetry.addData("Gate", gamepad1.left_bumper)
             telemetry.update()
         }
     }
