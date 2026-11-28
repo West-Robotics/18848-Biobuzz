@@ -8,7 +8,7 @@ class Radius(hardwareMap: HardwareMap) {
     private val servo: ServoImplEx = hardwareMap.get(ServoImplEx::class.java, "radius")
 
     var pollenPosition: Double = 0.6
-    var nectarPosition: Double = 0.3
+    var nectarPosition: Double = 0.185
 
     init {
         servo.pwmRange = PwmControl.PwmRange(500.0, 2500.0, 5000.0)
