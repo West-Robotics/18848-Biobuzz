@@ -63,9 +63,6 @@ class Flywheel(hardwareMap: HardwareMap) {
             val pidOutput = kP * error
             var totalPower = feedForward + pidOutput
 
-            // FAST SPIN-UP BOOST:
-            // If the wheel is way below target (e.g., starting from 0 RPM),
-            // force maximum power (1.0) so it snaps up to speed instantly.
             if (error > 1000.0 && measuredRpm < clampedTargetRpm * 0.8) {
                 totalPower = 1.0
             }
